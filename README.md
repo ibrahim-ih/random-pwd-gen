@@ -88,6 +88,24 @@ const batch = generatePasswords(5, rules);
 | `minNumbers`, `minSymbols`          | 0                 | Shorthand. Explicit group minimums take precedence.                                                                                                   |
 | `maxConsecutiveRepeats`             | 4096              | Maximum run of identical characters. Set 1 to prevent adjacent duplicates.                                                                            |
 
+### Allow or require
+
+`numbers: true` allows digits, which is already the default. `minNumbers: 1` requires at least one. The same input shows the difference:
+
+```ts
+import { validatePassword } from "random-pwd-gen/core";
+
+const sample = "example-only";
+
+validatePassword(sample, { numbers: true });
+// { valid: true, errors: [] }
+
+validatePassword(sample, { minNumbers: 1 });
+// { valid: false, errors: ["MIN_NUMBERS"] }
+```
+
+The other groups work the same way. `minSymbols` is the shorthand for symbols, and `rules` sets a minimum for any group, such as `rules: { uppercase: { min: 1 } }`. Setting a group to `false` forbids its characters, so a policy that also requires them throws a `RangeError`.
+
 ### Handling errors
 
 An invalid policy throws. A valid policy applied to a noncompliant string returns error codes.
