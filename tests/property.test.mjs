@@ -46,9 +46,26 @@ test("pins and bilingual phrases", () => {
     );
   assert.throws(() => generatePassphrase({ language: "xx" }));
 });
+const cli = (...a) =>
+  spawnSync(process.execPath, ["dist/cli.js", ...a], { encoding: "utf8" });
+
+test("CLI help prints examples and defaults without generating a secret", () => {
+  const help = cli("--help");
+  assert.equal(help.status, 0);
+  assert.equal(help.stderr, "");
+  assert.match(help.stdout, /password:.*20 characters/);
+  assert.match(help.stdout, /passphrase:.*8 words/);
+  assert.match(help.stdout, /pin:.*6 digits/);
+  assert.deepEqual(help.stdout.trimEnd().split("\n").slice(5), [
+    "Examples:",
+    "  random-pwd-gen password --count 5",
+    "  random-pwd-gen passphrase --lang fr",
+    "  random-pwd-gen pin",
+  ]);
+  assert.equal(cli("pin", "--count", "2", "--help").stdout, help.stdout);
+});
+
 test("CLI validates modes and flags", () => {
-  const cli = (...a) =>
-    spawnSync(process.execPath, ["dist/cli.js", ...a], { encoding: "utf8" });
   assert.match(cli("pin", "--count", "2").stdout, /^\d{6}\n\d{6}\n$/);
   assert.equal(cli("pin", "--words", "2").status, 1);
   assert.equal(

@@ -16,7 +16,15 @@ try {
   const mode = p[0] ?? "password";
   if (v.help)
     console.log(
-      "random-pwd-gen [password|pin|passphrase] [--count N]\npassword: --length N --no-symbols\npin: --length N\npassphrase: --lang en|fr --words N",
+      `random-pwd-gen [password|pin|passphrase] [--count N]
+password: --length N --no-symbols (default: 20 characters)
+pin: --length N (default: 6 digits)
+passphrase: --lang en|fr --words N (default: 8 words)
+
+Examples:
+  random-pwd-gen password --count 5
+  random-pwd-gen passphrase --lang fr
+  random-pwd-gen pin`,
     );
   else {
     const allowed: Record<string, string[]> = {
