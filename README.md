@@ -99,6 +99,8 @@ const check = validatePassword("example", { minLength: 16, minNumbers: 2 });
 // { valid: false, errors: ["MIN_LENGTH", "MIN_NUMBERS"] }
 ```
 
+The [Node validation example](examples/node-validation.mjs) turns these codes into feedback without logging the input. From a built checkout, run `node examples/node-validation.mjs`.
+
 ## Migrating from the class API
 
 The default class remains available. In the named API, `numbers: true` keeps the other default groups enabled. To generate only numbers, use `generatePin` or explicitly disable the remaining groups.
