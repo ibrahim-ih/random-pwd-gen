@@ -29,6 +29,17 @@ try {
     await page.goto(new URL("../build/index.html", import.meta.url).href);
     const result = () => page.locator("#result").textContent();
     assert.equal((await result()).length, 20);
+    const shown = await result();
+    const french = "Générateur de mots de passe hors ligne · random-pwd-gen";
+    assert.equal(await page.title(), french);
+    for (const title of [
+      "Offline password generator · random-pwd-gen",
+      french,
+    ]) {
+      await page.locator("#lang").click();
+      assert.equal(await page.title(), title);
+      assert.ok(shown === (await result()));
+    }
     assert.equal(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,

@@ -50,6 +50,9 @@ function describe() {
 }
 function translate() {
   document.documentElement.lang = en ? "en" : "fr";
+  document.title = en
+    ? "Offline password generator · random-pwd-gen"
+    : "Générateur de mots de passe hors ligne · random-pwd-gen";
   $("lang").textContent = en ? "FR" : "EN";
   document
     .querySelectorAll("[data-t]")
