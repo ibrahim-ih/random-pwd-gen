@@ -53,7 +53,17 @@ try {
     assert.ok(await page.locator("#copy").isDisabled());
     await page.locator("#lang").click();
     assert.match(await page.locator("#status").textContent(), /categories/);
-    await page.locator("#theme").click();
+    const theme = page.locator("#theme");
+    assert.equal(await theme.getAttribute("aria-label"), "Dark mode");
+    const pressedBefore = await theme.getAttribute("aria-pressed");
+    assert.ok(pressedBefore === "true" || pressedBefore === "false");
+    await theme.focus();
+    await page.keyboard.press("Space");
+    assert.notEqual(await theme.getAttribute("aria-pressed"), pressedBefore);
+    await page.locator("#lang").click();
+    assert.equal(await theme.getAttribute("aria-label"), "Mode sombre");
+    await page.locator("#lang").click();
+    assert.equal(await theme.getAttribute("aria-label"), "Dark mode");
     await page.getByText("Passphrase", { exact: true }).click();
     assert.equal((await result()).split("-").length, 8);
     await page.locator("#language").selectOption("en");

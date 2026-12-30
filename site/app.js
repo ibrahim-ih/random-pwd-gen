@@ -48,6 +48,11 @@ function describe() {
       : "Vérifiez les catégories et la disponibilité de Web Crypto.";
   }
 }
+function syncTheme() {
+  const dark = document.body.classList.contains("dark");
+  $("theme").setAttribute("aria-pressed", String(dark));
+  $("theme").setAttribute("aria-label", en ? "Dark mode" : "Mode sombre");
+}
 function translate() {
   document.documentElement.lang = en ? "en" : "fr";
   $("lang").textContent = en ? "FR" : "EN";
@@ -56,6 +61,7 @@ function translate() {
     .forEach((el) => (el.textContent = el.dataset.t.split("|")[+en]));
   $("label").textContent =
     mode === 1 ? (en ? "Words" : "Nombre de mots") : en ? "Length" : "Longueur";
+  syncTheme();
 }
 let example;
 function renderCode(name, opts) {
@@ -147,7 +153,10 @@ function select(i, length) {
   generate();
 }
 tabs.forEach((b, i) => (b.onclick = () => select(i)));
-$("theme").onclick = () => document.body.classList.toggle("dark");
+$("theme").onclick = () => {
+  document.body.classList.toggle("dark");
+  syncTheme();
+};
 $("lang").onclick = () => {
   en = !en;
   $("codeStatus").textContent = "";
